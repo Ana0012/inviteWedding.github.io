@@ -1,0 +1,776 @@
+/* GENERAL */
+body {
+  font-family: 'Georgia', serif;
+  background-color: #f8f5f2;
+  color: #6b4f3b;
+  margin: 0;
+}
+
+/* HERO (sección 1) */
+.hero {
+  position: relative;
+  background: url('../img/TENANGO%20OTOMI%20-%20Malvina%20Ishutina.jfif') no-repeat center/cover;
+  min-height: 100vh;
+}
+
+/* Degradado inferior */
+.hero::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 120px;
+  background: linear-gradient(
+    to bottom,
+    rgba(248,245,242,0) 0%,
+    #f8f5f2 100%
+  );
+}
+
+/* SECCIÓN 2 */
+.hero2 {
+  position: relative;
+  background: rgba(248, 245, 242, 0.6);
+}
+
+/* Degradado superior */
+.hero2::before {
+  content: "";
+  position: absolute;
+  top: -120px;
+  left: 0;
+  width: 100%;
+  height: 150px;
+  background: linear-gradient(
+    to bottom,
+    rgba(248,245,242,0),
+    #d0b2961f
+  );
+}
+/* CONTENIDO */
+.contenido {
+  display: none;
+}
+
+/* CONTADOR */
+.contador {
+  font-size: clamp(3.5rem, 4.2vw, 1.4rem) !important;
+  border: 2px dashed #c8a97e;
+  border-radius: 15px;
+  background: rgba(248, 245, 242, 0.6);
+  padding: 1rem 2rem;
+  display: inline-block;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* MODAL */
+#modalSobre {
+  position: fixed;
+  inset: 0;
+  background: rgba(248, 245, 242, 0.6);
+  z-index: 9999;
+}
+
+/* SOBRE */
+.sobre {
+  width: 90%;
+  max-width: 400px;
+  height: 200px;
+  background: #ffffff;
+  border: 2px solid #c8a97e;
+  border-radius: 10px;
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* TAPA */
+.tapa {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #e8d5b7;
+  clip-path: polygon(0 0, 100% 0, 50% 50%);
+  transform-origin: top;
+  transition: transform 1s;
+  z-index: 2;
+}
+
+/* CARTA */
+.carta {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6b4f3b;
+}
+
+/* ANIMACIONES */
+.sobre.abierto .tapa {
+  transform: rotateX(180deg);
+}
+
+#modalSobre.oculto {
+  animation: fadeOut 1s forwards;
+}
+
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+/* CONTENEDOR DEL MARCO */
+.marco-img {
+  padding: 12px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #f8f5f2a8, #e8d5b7);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  max-width: 500px;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+/* BORDE INTERNO TIPO MARCO */
+.marco-img::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 2px solid #c8a97e;
+  border-radius: 15px;
+  pointer-events: none;
+}
+
+/* IMAGEN */
+.marco-img img {
+  border-radius: 12px;
+  transition: transform 0.6s ease;
+}
+
+/* EFECTO HOVER */
+.marco-img:hover img {
+  transform: scale(1.05);
+}
+
+/* EFECTO BRILLO */
+.marco-img::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,0.5),
+    transparent
+  );
+  transform: skewX(-20deg);
+  animation: brillo 4s infinite;
+}
+
+/* ANIMACIÓN */
+@keyframes brillo {
+  0% { left: -100%; }
+  100% { left: 150%; }
+}
+#textoTyping {
+  position: relative;
+  display: inline-block;
+}
+
+/* Degradado inferior */
+#textoTyping::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 40px; /* ajusta intensidad */
+  background: linear-gradient(
+    to bottom,
+    rgba(255,255,255,0) 0%,
+    rgba(248,245,242,0.9) 100%
+  );
+  pointer-events: none;
+}
+
+@keyframes blink {
+  0%, 50%, 100% { opacity: 1; }
+  25%, 75% { opacity: 0; }
+}
+/* seccion de calendario */
+/* CONTENEDOR */
+.calendario {
+  /* background: rgba(255,255,255,0.5); */
+  border-radius: 20px;
+  /* max-width: 90%; */
+  width: 100%;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* MES */
+.mes {
+  color: #6b4f3b;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+/* GRID */
+.dias-semana, .dias {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+}
+
+/* DÍAS */
+.dias div, .dias-semana div {
+  padding: 8px;
+  font-size: 0.9rem;
+}
+
+/* DÍA ESPECIAL */
+.dia.especial {
+  background: #f1ede7;
+  color: rgb(127, 126, 122);
+  border-radius: 40%;
+  font-weight: bold;
+  position: relative;
+  animation: latido 1.5s infinite;
+}
+
+/* CORAZÓN */
+.dia.especial::after {
+  position: absolute;
+  bottom: -8px;
+  right: -5px;
+  font-size: 0.8rem;
+}
+
+/* ANIMACIÓN LATIDO */
+@keyframes latido {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+.titulo-bronce {
+  font-family: 'Georgia', serif; /* elegante */
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(2.2rem, 3vw, 1.8rem);
+
+  /* Color bronce */
+  background: linear-gradient(135deg, #cd7f32, #a97142, #e6b17e);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  letter-spacing: 1px;
+}
+/* //Fondos */
+.fondosPrimary{
+  background-color: #ffffffd4;
+  color: #c8a97e;
+}
+.fondosPrimaryTwo{
+  background-color: #fffcf5;
+  color: #c8a97e;
+}
+.tittle{
+  font-size: clamp(1rem, 8vw, 4rem) !important;
+}
+.texto-grande {
+  background-color: #ae9776;
+  font-size: clamp(2rem, 4.5vw, 4rem);
+}
+.img-uniforme {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+@media (min-width: 768px) {
+  .img-uniforme {
+    height: 350px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .img-uniforme {
+    height: 260px;
+  }
+}
+/* CONTENEDOR */
+.timeline {
+  position: relative;
+  max-width: 600px;
+  margin: auto;
+}
+
+/* LÍNEA CENTRAL */
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 50px;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  background: #6b8f6b;
+}
+
+/* ITEM */
+.timeline-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+/* ICONO */
+.icono {
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  color: #6b8f6b;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20px;
+  z-index: 1;
+}
+
+/* TEXTO */
+.contenido {
+  text-align: left;
+}
+
+/* HORA */
+.contenido h4 {
+  margin: 0;
+  color: #6b8f6b;
+  font-weight: bold;
+}
+
+/* DESCRIPCIÓN */
+.contenido p {
+  margin: 0;
+  color: #6b8f6b;
+  font-size: 1.2rem;
+}
+/* ESTADO INICIAL */
+.timeline-item {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease;
+}
+
+/* CUANDO APARECE */
+.timeline-item.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* EFECTO ICONO */
+.icono {
+  transition: transform 0.5s ease;
+}
+
+.timeline-item.show .icono {
+  transform: scale(1.2);
+}
+.hero3 {
+  position: relative;
+  background: url('../img/fondoItin.jpg') no-repeat center/cover;
+  min-height: 45vh;
+}
+/* FONDO TENANGO */
+.tenango-galeria {
+  background: #f8f5f2;
+  position: relative;
+  overflow: hidden;
+}
+
+/* DETALLE DECORATIVO TENANGO */
+.tenango-galeria::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 400px;
+  height: 400px;
+  background: url('../img/tenango-decor.png') no-repeat center/contain;
+  opacity: 0.2;
+}
+
+/* SLIDER */
+.slider-tenango {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 10px;
+}
+
+/* SCROLL BONITO */
+.slider-tenango::-webkit-scrollbar {
+  height: 6px;
+}
+.slider-tenango::-webkit-scrollbar-thumb {
+  background: #c8a97e;
+  border-radius: 10px;
+}
+
+/* TARJETAS */
+.card-tenango {
+  min-width: 450px;
+  max-width: 500px;
+  flex: 0 0 auto;
+  scroll-snap-align: center;
+  border-radius: 20px;
+  overflow: hidden;
+  background: white;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  position: relative;
+}
+
+/* BORDE TENANGO */
+.card-tenango::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 2px solid #c8a97e;
+  border-radius: 15px;
+  pointer-events: none;
+}
+
+/* IMAGEN */
+.card-tenango img {
+  width: 100%;
+  height: 550px;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+/* HOVER */
+.card-tenango:hover img {
+  transform: scale(1.08);
+}
+
+/* EFECTO ENTRADA */
+.card-tenango {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: aparecer 0.8s ease forwards;
+}
+
+.card-tenango:nth-child(1) { animation-delay: 0.2s; }
+.card-tenango:nth-child(2) { animation-delay: 0.4s; }
+.card-tenango:nth-child(3) { animation-delay: 0.6s; }
+.card-tenango:nth-child(4) { animation-delay: 0.8s; }
+
+@keyframes aparecer {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* FONDO */
+.tenango-collage {
+  background: #f8f5f2;
+  position: relative;
+  overflow: hidden;
+}
+
+/* DECORACIÓN TENANGO */
+.tenango-collage::before {
+  content: "";
+  position: absolute;
+  top: 10%;
+  left: -50px;
+  width: 400px;
+  height: 400px;
+  background: url('../img/tenango-decor.png') no-repeat center/contain;
+  opacity: 0.15;
+}
+
+/* CONTENEDOR */
+.collage {
+  position: relative;
+  max-width: 900px;
+  margin: auto;
+  height: 600px;
+}
+
+/* FOTOS */
+.foto {
+  position: absolute;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+  transition: transform 0.5s ease;
+}
+
+/* IMÁGENES */
+.foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* POSICIONES */
+.foto1 { width: 200px; height: 260px; top: 0; left: 10%; }
+.foto2 { width: 220px; height: 180px; top: 50px; right: 10%; }
+.foto3 { width: 260px; height: 200px; bottom: 0; left: 20%; }
+.foto4 { width: 180px; height: 220px; bottom: 30px; right: 15%; }
+.foto5 { width: 200px; height: 200px; top: 120px; left: 40%; }
+
+/* EFECTO HOVER */
+.foto:hover {
+  transform: scale(1.08) rotate(1deg);
+  z-index: 10;
+}
+
+/* ANIMACIÓN FLOTANTE */
+@keyframes flotar {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.foto {
+  animation: flotar 6s ease-in-out infinite;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .collage {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    height: auto;
+  }
+
+  .foto {
+    position: relative;
+    width: 100%;
+    height: 400px;
+    animation: none;
+  }
+}
+.tenango-coverflow {
+  background: #f8f5f2;
+  overflow: hidden;
+}
+
+/* CONTENEDOR */
+.coverflow {
+  position: relative;
+  width: 100%;
+  height: 800px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1000px;
+}
+
+/* TARJETAS */
+.cover {
+  position: absolute;
+  width: 550px;
+  height: 600px;
+  transition: all 0.6s ease;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* IMAGEN */
+.cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* POSICIONES */
+.cover.active {
+  transform: translateX(0) scale(1.1);
+  z-index: 3;
+}
+
+.cover.left {
+  transform: translateX(-180px) rotateY(40deg) scale(0.9);
+  z-index: 2;
+  opacity: 0.7;
+}
+
+.cover.right {
+  transform: translateX(180px) rotateY(-40deg) scale(0.9);
+  z-index: 2;
+  opacity: 0.7;
+}
+
+.cover.hidden {
+  opacity: 0;
+  z-index: 1;
+}
+
+/* CODIGO DE VESTIMENTA */
+/* FONDO */
+.tenango-dress {
+  background: #f8f5f2;
+  position: relative;
+}
+
+/* DETALLE TENANGO */
+.tenango-dress::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 180px;
+  height: 180px;
+  background: url('../img/tenango-decor.png') no-repeat center/contain;
+  opacity: 0.2;
+}
+
+/* TARJETAS */
+.card-dress {
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  transition: transform 0.4s ease;
+}
+
+.card-dress:hover {
+  transform: translateY(-5px);
+}
+
+/* ICONO */
+.icono-dress {
+  font-size: 40px;
+}
+
+/* COLORES TENANGO */
+.color {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  display: inline-block;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+/* PALETA */
+.c1 { background: #e63946; } /* rojo */
+.c2 { background: #ffbe0b; } /* amarillo */
+.c3 { background: #06d6a0; } /* verde */
+.c4 { background: #118ab2; } /* azul */
+.c5 { background: #8338ec; } /* morado */
+
+.backs {
+  background: linear-gradient(to bottom, #ae9776, #fbebdb);
+}
+/* SECCIÓN */
+.tenango-mensaje {
+  position: relative;
+ background: linear-gradient(
+  rgba(248,245,242,0.5),
+  rgba(248,245,242,0.38)
+),
+url('../img/fondoF.jpg') center/cover;
+  background-size: cover;
+}
+.tenango-mensaje {
+  background-attachment: fixed; /* efecto parallax */
+}
+/* CAJA CENTRAL */
+.mensaje-box {
+  max-width: 600px;
+  background: rgba(255, 253, 251, 0.557);
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  backdrop-filter: blur(5px);
+}
+
+/* TEXTO */
+.mensaje-texto {
+  font-family: 'Georgia', serif; /* elegante */
+  font-style: italic;
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  color: #6b4f3b;
+  line-height: 1.5;
+  font-bold: 600;
+}
+
+/* SECCIÓN */
+.boda-hero {
+  min-height: 100vh;
+  background: linear-gradient(
+      rgba(248,245,242,0.6),
+      rgba(248,245,242,0.8)
+    ),
+    url('../img/fondoF.jpg') no-repeat center/cover;
+}
+
+/* CONTENIDO */
+.contenido-boda {
+  animation: fadeUp 1.5s ease;
+  background-color: #faf7f2 ;
+}
+
+/* TÍTULO */
+.titulo-boda {
+  font-family: 'Georgia', serif;
+  font-size: clamp(5.5rem, 5vw, 4rem);
+  color: #6b4f3b;
+  margin-bottom: 10px;
+  opacity: 0;
+  animation: aparecer 1.5s ease forwards;
+}
+
+/* FECHA */
+.fecha-boda {
+  font-size: clamp(3.5rem, 3vw, 2.2rem);
+  color: #8a6f58;
+  letter-spacing: 2px;
+  opacity: 0;
+  animation: aparecer 1.5s ease forwards;
+  animation-delay: 0.8s;
+}
+
+/* ANIMACIONES */
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* EFECTO BRILLO SUTIL */
+.titulo-boda::after {
+  content: "";
+  display: block;
+  width: 60%;
+  height: 2px;
+  margin: 10px auto 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #c8a97e,
+    transparent
+  );
+  animation: brillo 3s infinite;
+}
+
+@keyframes brillo {
+  0% { opacity: 0; transform: scaleX(0.5); }
+  50% { opacity: 1; transform: scaleX(1); }
+  100% { opacity: 0; transform: scaleX(0.5); }
+}
